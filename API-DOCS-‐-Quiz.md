@@ -2,7 +2,7 @@
 **\- 댓글 전체 조회**
 
 **\- type- 정렬기준 : "heart" 또는 "latest" **
-- **Endpoint:** `/timer/comment/{type}/{userId}?page=`
+- **Endpoint:** `/problem/comment/{type}/{userId}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -11,7 +11,7 @@
   - `content`: String
   - `heartCount`: Integer
   - `uploadTime`: LocalDateTime
-  - `heartExists`: Boolean
+  - `checkMyHeart`: Boolean
 - **Response Example:**
 ```json
 [
@@ -21,7 +21,7 @@
         "content": "ㅋㅋ",
         "heartCount": 1,
         "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "true"
+        "checkMyHeart": "true"
     },
     {
         "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
@@ -29,7 +29,7 @@
         "content": "ㅋㅋ",
         "heartCount": 12,
         "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "false"
+        "checkMyHeart": "false"
     }
 ]
 ```
@@ -37,7 +37,7 @@
 ### 5. Save Comment
 **\- 댓글 저장**
 
-- **Endpoint:** `/timer/comment`
+- **Endpoint:** `/promblem/comment`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -62,7 +62,7 @@
 ### 6. Update Comment
 **\- 댓글 수정**
 
-- **Endpoint:** `/timer/comment`
+- **Endpoint:** `/promblem/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -88,7 +88,7 @@
 ### 7. Delete Comment
 **\- 댓글 삭제**
 
-- **Endpoint:** `/timer/comment`
+- **Endpoint:** `/promblem/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -112,7 +112,7 @@
 ### 8. Save CommentHeart
 **\- 댓글 좋아요 저장**
 
-- **Endpoint:** `/comment-heart`
+- **Endpoint:** `/promblem/commentheart`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -136,7 +136,7 @@
 ### 9. Delete CommentHeart
 **\- 댓글 삭제**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/promblem/commentheart`
 - **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
