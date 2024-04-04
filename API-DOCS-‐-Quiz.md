@@ -1,3 +1,108 @@
+# API Documentation
+
+- Host
+`http://54.180.115.118:8080/`
+
+## Endpoints
+
+### 1.Get All Quiz
+**\- 게임 시작시 문제 10개 가져옴**
+
+**\- gameId 생략 가능 -> 새로고침시 예외처리**
+- **Endpoint:** `/problem/all/{userId}?gameId=`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `gameId`: UUID (unique)
+      - List
+      - `quizId`: UUID (unique)
+      - `question`: String
+      - `answer`: String
+      - `hint`: String
+      - `category`: String
+- **Response Example:**
+```json
+[
+   {
+      "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+      "quizList":  [
+          {
+              "quizId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "question": "김성준은 신인가",
+              "answer": "ㅇㅈ"
+              "hint": "그는,,,",
+              "category": "상식"
+          },
+          {
+              "quizId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "question": "김성준은 바보인가",
+              "answer": "ㅇㅈ"
+              "hint": "그는,,,",
+              "category": "넌센스"
+          }
+     ]
+  }
+]
+```
+### 2. Save Rank
+**\- 게임 결과 저장**
+
+- **Endpoint:** `/problem/rank`
+- **Method:** `POST`
+- **Request:** 
+  - `gameId`: UUID (unique)
+  - `userId`: UUID (unique)
+  - `nonsense_correct`: Integer
+  - `common_correct`: Integer
+- **Request Example:**
+```json
+{
+    "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+    "userId": "f84d08e0-96d2-4f32-9a51-04144248e202"
+    "nonsense_correct": 3
+    "common_correct": 3
+}
+```
+- **Response:**
+  - `success`: boolean
+- **Response Example:**
+```json
+{
+    "success" : true
+}
+```
+### 3. Get All Rank
+**\- 랭킹 전체 조회**
+
+- **Endpoint:** `/problem/rank-all?page=`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `quizRankId`: UUID (unique)
+  - `userName`: String
+  - `nonsense_correct`: Integer
+  - `common_correct`: Integer
+  - `all_correct`: Integer
+- **Response Example:**
+```json
+[  
+        {
+            "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
+            "userName": "dddd",
+            "nonsense_correct": 5
+            "common_correct": 4
+            "all_correct": 9
+        },
+        {
+            "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
+            "userName": "dddd",
+            "nonsense_correct": 5
+            "common_correct": 4
+            "all_correct": 9
+        }
+]
+```
+
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
