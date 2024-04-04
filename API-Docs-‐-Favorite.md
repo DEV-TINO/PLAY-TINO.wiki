@@ -230,7 +230,7 @@
 ### 9. Delete CommentHeart
 **\- 댓글 삭제**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/comment-heart`
 - **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
