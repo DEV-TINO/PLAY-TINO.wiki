@@ -202,7 +202,7 @@
 ### 8. Save CommentHeart
 **\- 댓글 좋아요 저장**
 
-- **Endpoint:** `/comment-heart`
+- **Endpoint:** `/timer/comment-heart`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -226,7 +226,7 @@
 ### 9. Delete CommentHeart
 **\- 댓글 삭제**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/timer/comment-heart`
 - **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
