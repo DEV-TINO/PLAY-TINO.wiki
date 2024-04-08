@@ -9,7 +9,7 @@
 **\- 게임 시작시 목표시간 조회**
 
 **\- gameId 생략 가능 -> 새로고침시 예외처리**
-- **Endpoint:** `/timer/start/{userId}?gameId=`
+- **Endpoint:** `/timer/start/user/{userId}?gameId=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -91,8 +91,8 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\- type- 정렬기준 : "heart" 또는 "latest" **
-- **Endpoint:** `/timer/comment/{type}/{userId}?page=`
+**\-** **type-** **정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
+- **Endpoint:** `/timer/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
