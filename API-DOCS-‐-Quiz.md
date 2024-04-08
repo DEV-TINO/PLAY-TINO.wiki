@@ -9,7 +9,7 @@
 **\- 게임 시작시 문제 10개 가져옴**
 
 **\- gameId 생략 가능 -> 새로고침시 예외처리**
-- **Endpoint:** `/problem/all/{userId}?gameId=`
+- **Endpoint:** `/quiz/start/user/{userId}?gameId=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -47,7 +47,7 @@
 ### 2. Save Rank
 **\- 게임 결과 저장**
 
-- **Endpoint:** `/problem/rank`
+- **Endpoint:** `/quiz/rank`
 - **Method:** `POST`
 - **Request:** 
   - `gameId`: UUID (unique)
@@ -74,7 +74,7 @@
 ### 3. Get All Rank
 **\- 랭킹 전체 조회**
 
-- **Endpoint:** `/problem/rank-all?page=`
+- **Endpoint:** `/quiz/rank/all?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -106,8 +106,8 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\- type- 정렬기준 : "heart" 또는 "latest" **
-- **Endpoint:** `/problem/comment/{type}/{userId}?page=`
+**\- type** **-정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
+- **Endpoint:** `/quiz/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -142,7 +142,7 @@
 ### 5. Save Comment
 **\- 댓글 저장**
 
-- **Endpoint:** `/promblem/comment`
+- **Endpoint:** `/quiz/comment`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -167,7 +167,7 @@
 ### 6. Update Comment
 **\- 댓글 수정**
 
-- **Endpoint:** `/promblem/comment`
+- **Endpoint:** `/quiz/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -193,7 +193,7 @@
 ### 7. Delete Comment
 **\- 댓글 삭제**
 
-- **Endpoint:** `/promblem/comment`
+- **Endpoint:** `/quiz/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -217,7 +217,7 @@
 ### 8. Save CommentHeart
 **\- 댓글 좋아요 저장**
 
-- **Endpoint:** `/promblem/commentheart`
+- **Endpoint:** `/quiz/comment-heart`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -241,7 +241,7 @@
 ### 9. Delete CommentHeart
 **\- 댓글 삭제**
 
-- **Endpoint:** `/promblem/commentheart`
+- **Endpoint:** `/quiz/comment-heart`
 - **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
