@@ -9,7 +9,7 @@
 **\- 게임 시작시 사진 16개 전송**
 
 **\- gameId 생략 가능 -> 새로고침시 예외처리**
-- **Endpoint:** `/favorite/all/{userId}?gameId=`
+- **Endpoint:** `/favorite/start/user/{userId}?gameId=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -96,7 +96,7 @@
 **\- 댓글 전체 조회**
 
 **\- criteria - 정렬기준 : "heartCount" 또는 "uploadTime" **
-- **Endpoint:** `/comment/all/{userId}/{criteria}?page=`
+- **Endpoint:** `/favorite/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -131,7 +131,7 @@
 ### 5. Save Comment
 **\- 댓글 저장**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/favorite/comment`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -156,7 +156,7 @@
 ### 6. Update Comment
 **\- 댓글 수정**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/favorite/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -182,7 +182,7 @@
 ### 7. Delete Comment
 **\- 댓글 삭제**
 
-- **Endpoint:** `/comment`
+- **Endpoint:** `/favorite/comment`
 - **Method:** `PUT`
 - **Request:** 
   - `commentId`: UUID (unique)
@@ -206,7 +206,7 @@
 ### 8. Save CommentHeart
 **\- 댓글 좋아요 저장**
 
-- **Endpoint:** `/comment-heart`
+- **Endpoint:** `/favorite/comment-heart`
 - **Method:** `POST`
 - **Request:** 
   - `userId`: UUID (unique)
@@ -230,7 +230,7 @@
 ### 9. Delete CommentHeart
 **\- 댓글 삭제**
 
-- **Endpoint:** `/comment-heart`
+- **Endpoint:** `/favorite/comment-heart`
 - **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
