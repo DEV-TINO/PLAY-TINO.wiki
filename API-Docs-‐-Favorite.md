@@ -95,7 +95,7 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\- criteria - 정렬기준 : "heartCount" 또는 "uploadTime" **
+**\-** **type-** **정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
 - **Endpoint:** `/favorite/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
