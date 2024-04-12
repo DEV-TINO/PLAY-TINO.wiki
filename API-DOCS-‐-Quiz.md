@@ -59,8 +59,8 @@
 {
     "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
     "userId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-    "nonsense_correct": 3
-    "common_correct": 3
+    "nonsenseCorrect": 3
+    "commonsenseCorrect": 3
 }
 ```
 - **Response:**
