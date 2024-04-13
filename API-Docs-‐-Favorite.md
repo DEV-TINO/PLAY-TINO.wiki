@@ -67,29 +67,34 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `favoriteId`: UUID (unique)
-  - `favoriteImage`: String (url)
-  - `favoriteTitle`: String
-  - `favoriteRankCount`: Integer
-  - `favoriteRankPercentage`: Double
+  - `favoriteRankTotal`: Integer
+  - `rankList` : Favorite (favoriteId, favoriteImage, favoriteTitle, favoriteRankCountm, favoriteRankPercentage)
+    - `favoriteId`: UUID (unique)
+    - `favoriteImage`: String (url)
+    - `favoriteTitle`: String
+    - `favoriteRankCount`: Integer
+    - `favoriteRankPercentage`: Double
 - **Response Example:**
 ```json
-[  
+{
+    "favoriteRankTotal": 33,
+    "rankList": [
         {
-            "favoriteId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-            "favoriteImage": "https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_960_720.png",
-            "favoriteTitle": "메롱 고양이",
-            "favoriteRankCount": 10,
-            "favoriteRankPercentage": 12.5
+            "favoriteId": "84de1b3f-0d28-4e68-91a6-3a1a12d3dcf5",
+            "favoriteImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/cat/%EB%82%A0%EC%95%84%EA%B0%80%EA%B8%B0+2%EC%B4%88%EC%A0%84.png",
+            "favoriteTitle": "날아가기 2초전",
+            "favoriteRankCount": 8,
+            "favoriteRankPercentage": 24.242424242424242
         },
         {
-            "favoriteId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-            "favoriteImage": "https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_960_720.png",
-            "favoriteTitle": "메롱 고양이",
-            "favoriteRankCount": 10,
-            "favoriteRankPercentage": 12.5
+            "favoriteId": "b927df63-6e5f-4d29-82d2-fc40b72882d3",
+            "favoriteImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/cat/%ED%95%9C%EC%9E%A5%EC%97%90+%EB%AC%B4%EB%A0%A44%EB%A7%88%EB%A6%AC.jpg",
+            "favoriteTitle": "한장에 무려4마리",
+            "favoriteRankCount": 6,
+            "favoriteRankPercentage": 18.181818181818183
         }
-]
+    ]
+}
 ```
 
 ### 4. Get All Comment
@@ -100,32 +105,37 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `commentId`: UUID (unique)
-  - `userId`: UUID (unique)
-  - `content`: String
-  - `heartCount`: Integer
-  - `uploadTime`: LocalDateTime
-  - `userHeartExists`: Boolean
+  - `commentTotal` : Integer
+  - `commentList` : Comment (commentId, userId, content, heartCount, uploadTime, userHeartExists)
+    - `commentId`: UUID (unique)
+    - `userId`: UUID (unique)
+    - `content`: String
+    - `heartCount`: Integer
+    - `uploadTime`: LocalDateTime
+    - `userHeartExists`: Boolean
 - **Response Example:**
 ```json
-[
-    {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "heartCount": 12,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "true"
-    },
-    {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "heartCount": 12,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "true"
-    }
-]
+{
+    "commentTotal": 20,
+    "commentList": [
+        {
+            "commentId": "d16911f7-0314-44f1-beef-d95c77c87e68",
+            "userId": "b3780d17-640f-4a3c-ba59-40d82c6c818f",
+            "content": "앨리 그리고 게이터.",
+            "heartCount": 0,
+            "uploadTime": "2024-04-12T08:45:52.607847",
+            "userHeartExists": false
+        },
+        {
+            "commentId": "8c3c3c27-6846-4f6c-937e-449edf0ba662",
+            "userId": "b3780d17-640f-4a3c-ba59-40d82c6c818f",
+            "content": "멍모 아니고 몽모",
+            "heartCount": 0,
+            "uploadTime": "2024-04-12T08:45:43.515191",
+            "userHeartExists": false
+        }
+    ]
+}
 ```
 
 ### 5. Save Comment
