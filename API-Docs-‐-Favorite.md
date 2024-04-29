@@ -100,19 +100,19 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\-** **type-** **정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
+**\-** **type-** **정렬기준** **:** **"heart"** **또는** **"time"**
 - **Endpoint:** `/favorite/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `commentTotal` : Integer
-  - `commentList` : Comment (commentId, userId, content, heartCount, uploadTime, userHeartExists)
+  - `commentList` : Comment (commentId, userId, content, heartCount, uploadTime, userHeart)
     - `commentId`: UUID (unique)
     - `userId`: UUID (unique)
     - `content`: String
     - `heartCount`: Integer
     - `uploadTime`: LocalDateTime
-    - `userHeartExists`: Boolean
+    - `userHeart`: Boolean
 - **Response Example:**
 ```json
 {
@@ -124,7 +124,7 @@
             "content": "앨리 그리고 게이터.",
             "heartCount": 0,
             "uploadTime": "2024-04-12T08:45:52.607847",
-            "userHeartExists": false
+            "userHeart": false
         },
         {
             "commentId": "8c3c3c27-6846-4f6c-937e-449edf0ba662",
@@ -132,7 +132,7 @@
             "content": "멍모 아니고 몽모",
             "heartCount": 0,
             "uploadTime": "2024-04-12T08:45:43.515191",
-            "userHeartExists": false
+            "userHeart": false
         }
     ]
 }
