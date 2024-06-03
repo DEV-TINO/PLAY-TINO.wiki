@@ -113,7 +113,7 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\- type** **-정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
+**\- type** **-정렬기준** **:** **"heart"** **또는** **"Time"**
 - **Endpoint:** `/quiz/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
