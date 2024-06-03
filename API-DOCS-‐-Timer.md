@@ -1,7 +1,8 @@
 # API Documentation
 
 - Host
-`http://13.124.245.152:8080/`
+    - `http://13.124.245.152:8080/`
+    - `https://api.timer.play-tino.com`
 
 ## Endpoints
 
@@ -19,7 +20,7 @@
 - **Response Example:**
 ```json
 {
-    "gameId": null,
+    "gameId": "978f9b44-c1e5-4bb3-b13f-0d37af70b527",
     "userId": "8c15b177-158c-44cb-962f-63480c77ebe3",
     "targetTime": "12.00"
 }
@@ -31,7 +32,7 @@
 - **Method:** `POST`
 - **Request:** 
   - `gameId`: UUID (unique)
-  - `favoriteId`: UUID (unique)
+  - `userId`: UUID (unique)
   - `stopTime`: String
   - `targetTime`: String
 - **Request Example:**
@@ -49,6 +50,7 @@
 ```json
 {
     "success" : true
+    "rankIn" : true
 }
 ```
 ### 3. Get All Rank
@@ -63,65 +65,75 @@
   - `stopTime`: String
   - `targetTime`: String
   - `errorRange(오차)`: String -> 절대값
-  - `createdAt`: LocalDataTime
+  - `createTime`: LocalDataTime
 - **Response Example:**
 ```json
-[  
-    {
-        "timerRankId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-        "userId": "8c15b177-158c-44cb-962f-63480c77ebe3",
-        "stopTime": "12.00",
-        "errorRange": "00.0",
-        "createAt": "2024-04-03T07:14:54.663683",
-        "uploadAt": "2024-04-03T07:24:26.761977",
-        "targetTime": "12.00"
-    },
-    {
-        "timerRankId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-        "userId": "8c15b177-158c-44cb-962f-63480c77ebe3",
-        "stopTime": "12.00",
-        "errorRange": "00.0",
-        "createAt": "2024-04-03T07:14:54.663683",
-        "uploadAt": "2024-04-03T07:24:26.761977",
-        "targetTime": "12.00"
-    }
-]
+{
+    "timerTotal": 100,
+    "timerList": [  
+        {
+            "timerRankId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
+            "userId": "8c15b177-158c-44cb-962f-63480c77ebe3",
+            "stopTime": "12.00",
+            "errorRange": "00.0",
+            "userName": "sdflj",
+            "createTime": "2024-04-03T07:14:54.663683",
+            "uploadTime": "2024-04-03T07:24:26.761977",
+            "targetTime": "12.00"
+        },
+        {
+            "timerRankId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
+            "userId": "8c15b177-158c-44cb-962f-63480c77ebe3",
+            "stopTime": "12.00",
+            "errorRange": "00.0",
+            "userName": "김태건",
+            "createTime": "2024-04-03T07:14:54.663683",
+            "uploadTime": "2024-04-03T07:24:26.761977",
+            "targetTime": "12.00"
+        }
+    ]
+}
 ```
 
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\-** **type-** **정렬기준** **:** **"heartCount"** **또는** **"uploadTime"**
+**\-** **type-** **정렬기준** **:** **"heart"** **또는** **"time"**
 - **Endpoint:** `/timer/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `commentId`: UUID (unique)
-  - `userId`: UUID (unique)
-  - `content`: String
-  - `heartCount`: Integer
-  - `uploadTime`: LocalDateTime
-  - `heartExists`: Boolean
+  - `commentTotal` : Integer
+  - `commentList : Comment(commentId, userId, userName, content, heartCount, uploadTime, userHeart)
+    - `commentId`: UUID (unique)
+    - `userId`: UUID (unique)
+    - `content`: String
+    - `heartCount`: Integer
+    - `uploadTime`: LocalDateTime
+    - `userHeart`: Boolean
 - **Response Example:**
 ```json
-[
-    {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "heartCount": 1,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "true"
-    },
-    {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "heartCount": 12,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeartExists": "false"
-    }
-]
+{{
+    "commentTotal": 16,
+    "commentList": [
+        {
+            "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+            "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+            "content": "ㅋㅋ",
+            "heartCount": 1,
+            "uploadTime": "2024-03-31T14:14:52.157417",
+            "userHeartExists": "true"
+        },
+        {
+            "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+            "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+            "content": "ㅋㅋ",
+            "heartCount": 12,
+            "uploadTime": "2024-03-31T14:14:52.157417",
+            "userHeartExists": "false"
+        }
+    ]
+}
 ```
 
 ### 5. Save Comment
@@ -215,7 +227,7 @@
 }
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
 - **Response Example:**
 ```json
 {
@@ -239,7 +251,55 @@
 }
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
+- **Response Example:**
+```json
+{
+    "success" : true
+}
+```
+
+### 10. Get User
+**\- 유저 조회**
+
+- **Endpoint:** `/timer/user/{userId}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `userId`: UUID (unique)
+  - `userName`: String 
+- **Response Example:**
+```json
+{
+    "userId": "978f9b44-c1e5-4bb3-b13f-0d37af70b527",
+    "userName": "김태건"
+}
+```
+
+### 11. Save User
+**\- 유저 저장**
+
+- **Endpoint:** `/timer/user
+- **Method:** `POST`
+- **Request**
+  - `userId` : UUID (unique)
+  - `oauthId` : String
+  - `nickName` : String
+  - `userImage` : String
+  - `accessToken` : String
+- **Request Example:**
+```json
+{
+    "userId" : "c1bb6a33-9cb8-43b6-98a6-9e0ed8c41d3a",
+    "oauthId" : "sdfsdf",
+    "nickName" : "taegeon",
+    "userImage" : "sdftsr",
+    "accessToken" : "sefgds"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `rankIn` : Boolean
 - **Response Example:**
 ```json
 {
