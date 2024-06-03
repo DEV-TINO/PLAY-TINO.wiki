@@ -16,7 +16,7 @@
 - **Response:**
   - `gameId`: UUID (unique)
   - `userId`: UUID (unique)
-      - List
+      - quizList (quizId, question, answer, hint, category)
       - `quizId`: UUID (unique)
       - `question`: String
       - `answer`: String
@@ -57,7 +57,6 @@
   - `userId`: UUID (unique)
   - `nonsenseCorrect`: Integer
   - `commonsenseCorrect`: Integer
-  - `top100Ranking` : boolean
 - **Request Example:**
 ```json
 {
@@ -65,7 +64,6 @@
     "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
     "nonsenseCorrect": 3,
     "commonsenseCorrect": 3,
-    "top100Ranking": true
 }
 ```
 - **Response:**
@@ -86,7 +84,7 @@
 - **Request:** None
 - **Response:**
   - `quizTotal`: Integer
-      - List
+      - quizRankList (quizRankId, nonsenseCorrect, commonsenseCorrect, allCorrect, userName)
       - `quizRankId`: UUID (unique)
       - `nonsenseCorrect`: Integer
       - `commonsenseCorrect`: Integer
@@ -97,19 +95,19 @@
 [
     {
       "quizTotal": 18,
-      "quizRankId":  [
+      "quizRankList":  [
           {
               "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202",
               "nonsenseCorrect": 5,
               "commonsenseCorrect": 4,
-              "all_correct": 9,
+              "allCorrect": 9,
               "userName": "dddd"
           },
           {
               "quizRankId": "b84d08e0-96d2-4f32-9a51-04144248e202",
               "nonsenseCorrect": 3,
               "commonsenseCorrect": 4,
-              "all_correct": 7,
+              "allCorrect": 7,
               "userName": "유유수현"
           }
     }
@@ -119,13 +117,13 @@
 ### 4. Get All Comment
 **\- 댓글 전체 조회**
 
-**\- type** **-정렬기준** **:** **"heart"** **또는** **"Time"**
+**\- type** **-정렬기준** **:** **"heart"** **또는** **"time"**
 - **Endpoint:** `/quiz/comment/all/user/{userId}/{type}?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `commentTotal`: Integer
-      - List
+      - commentList (commentId, userId, content, userName, heartCount, uploadTime, userHeart)
       - `commentId`: UUID (unique)
       - `userId`: UUID (unique)
       - `content`: String
