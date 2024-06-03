@@ -45,7 +45,8 @@
 }
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
+  - `rankIn` : Boolean
 - **Response Example:**
 ```json
 {
@@ -153,7 +154,7 @@
 
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
 - **Response Example:**
 ```json
 {
@@ -179,7 +180,7 @@
 }
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
 - **Response Example:**
 ```json
 {
@@ -203,7 +204,7 @@
 }
 ```
 - **Response:**
-  - `success`: boolean
+  - `success`: Boolean
 - **Response Example:**
 ```json
 {
