@@ -1,7 +1,8 @@
 # API Documentation
 
 - Host
-`http://43.201.78.161:8080/`
+  - `http://43.201.78.161:8080/`
+  - `https://api.favorite.play-tino.com`
 
 ## Endpoints
 
