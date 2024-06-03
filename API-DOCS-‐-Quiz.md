@@ -14,8 +14,8 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `quizTotal`: Integer
   - `gameId`: UUID (unique)
+  - `userId`: UUID (unique)
       - List
       - `quizId`: UUID (unique)
       - `question`: String
@@ -26,8 +26,8 @@
 ```json
 [
    {
-      "quizTotal": 18
       "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+      "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
       "quizList":  [
           {
               "quizId": "f84d08e0-96d2-4f32-9a51-04144248e202",
@@ -62,9 +62,9 @@
 ```json
 {
     "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-    "userId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-    "nonsenseCorrect": 3
-    "commonsenseCorrect": 3
+    "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+    "nonsenseCorrect": 3,
+    "commonsenseCorrect": 3,
     "top100Ranking": true
 }
 ```
@@ -85,28 +85,34 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `quizRankId`: UUID (unique)
-  - `userName`: String
-  - `nonsenseCorrect`: Integer
-  - `commonsenseCorrect`: Integer
-  - `allCorrect`: Integer
+  - `quizTotal`: Integer
+      - List
+      - `quizRankId`: UUID (unique)
+      - `nonsenseCorrect`: Integer
+      - `commonsenseCorrect`: Integer
+      - `allCorrect`: Integer
+      - `userName`: String
 - **Response Example:**
 ```json
-[  
-        {
-            "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-            "userName": "dddd",
-            "nonsenseCorrect": 5
-            "commonsenseCorrect": 4
-            "all_correct": 9
-        },
-        {
-            "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
-            "userName": "dddd",
-            "nonsenseCorrect": 5
-            "commonsenseCorrect": 4
-            "allCorrect": 9
-        }
+[
+    {
+      "quizTotal": 18,
+      "quizRankId":  [
+          {
+              "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "nonsenseCorrect": 5,
+              "commonsenseCorrect": 4,
+              "all_correct": 9,
+              "userName": "dddd"
+          },
+          {
+              "quizRankId": "b84d08e0-96d2-4f32-9a51-04144248e202",
+              "nonsenseCorrect": 3,
+              "commonsenseCorrect": 4,
+              "all_correct": 7,
+              "userName": "유유수현"
+          }
+    }
 ]
 ```
 
@@ -118,33 +124,39 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `commentId`: UUID (unique)
-  - `userId`: UUID (unique)
-  - `content`: String
-  - `userName` : String
-  - `heartCount`: Integer
-  - `uploadTime`: LocalDateTime
-  - `userHeart`: Boolean
+  - `commentTotal`: Integer
+      - List
+      - `commentId`: UUID (unique)
+      - `userId`: UUID (unique)
+      - `content`: String
+      - `userName` : String
+      - `heartCount`: Integer
+      - `uploadTime`: LocalDateTime
+      - `userHeart`: Boolean
 - **Response Example:**
 ```json
 [
     {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "userName" : "유수현",
-        "heartCount": 1,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeart": "true"
-    },
-    {
-        "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
-        "content": "ㅋㅋ",
-        "userName" : "유수현",
-        "heartCount": 12,
-        "uploadTime": "2024-03-31T14:14:52.157417",
-        "userHeart": "false"
+      "commentTotal": 18,
+      "commentList":  [
+          {
+              "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "content": "ㅋㅋ",
+              "userName" : "유수현",
+              "heartCount": 1,
+              "uploadTime": "2024-03-31T14:14:52.157417",
+              "userHeart": "true"
+          },
+          {
+              "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
+              "content": "ㅋㅋ",
+              "userName" : "유수현",
+              "heartCount": 1,
+              "uploadTime": "2024-03-31T14:14:52.157417",
+              "userHeart": "true"
+          }
     }
 ]
 ```
