@@ -55,8 +55,8 @@
 - **Request:** 
   - `gameId`: UUID (unique)
   - `userId`: UUID (unique)
-  - `nonsense_correct`: Integer
-  - `common_correct`: Integer
+  - `nonsenseCorrect`: Integer
+  - `commonsenseCorrect`: Integer
   - `top100Ranking` : boolean
 - **Request Example:**
 ```json
@@ -87,25 +87,25 @@
 - **Response:**
   - `quizRankId`: UUID (unique)
   - `userName`: String
-  - `nonsense_correct`: Integer
-  - `common_correct`: Integer
-  - `all_correct`: Integer
+  - `nonsenseCorrect`: Integer
+  - `commonsenseCorrect`: Integer
+  - `allCorrect`: Integer
 - **Response Example:**
 ```json
 [  
         {
             "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
             "userName": "dddd",
-            "nonsense_correct": 5
-            "common_correct": 4
+            "nonsenseCorrect": 5
+            "commonsenseCorrect": 4
             "all_correct": 9
         },
         {
             "quizRankId": "f84d08e0-96d2-4f32-9a51-04144248e202"
             "userName": "dddd",
-            "nonsense_correct": 5
-            "common_correct": 4
-            "all_correct": 9
+            "nonsenseCorrect": 5
+            "commonsenseCorrect": 4
+            "allCorrect": 9
         }
 ]
 ```
@@ -124,7 +124,7 @@
   - `userName` : String
   - `heartCount`: Integer
   - `uploadTime`: LocalDateTime
-  - `checkMyHeart`: Boolean
+  - `userHeart`: Boolean
 - **Response Example:**
 ```json
 [
@@ -135,7 +135,7 @@
         "userName" : "유수현",
         "heartCount": 1,
         "uploadTime": "2024-03-31T14:14:52.157417",
-        "checkMyHeart": "true"
+        "userHeart": "true"
     },
     {
         "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
@@ -144,7 +144,7 @@
         "userName" : "유수현",
         "heartCount": 12,
         "uploadTime": "2024-03-31T14:14:52.157417",
-        "checkMyHeart": "false"
+        "userHeart": "false"
     }
 ]
 ```
