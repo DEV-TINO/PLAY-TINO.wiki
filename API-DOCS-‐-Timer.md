@@ -61,12 +61,15 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
-  - `timerRankId`: UUID (unique)
-  - `userId`: UUID (unique)
-  - `stopTime`: String
-  - `targetTime`: String
-  - `errorRange(오차)`: String -> 절대값
-  - `createTime`: LocalDataTime
+  - `timerTotal` : Integer
+  - `timerList : Timer(timerRankId, userId, userName, stopTime, targetTime, errorRange, createTime)
+    - `timerRankId`: UUID (unique)
+    - `userId`: UUID (unique)
+    - `userName` : String
+    - `stopTime`: String
+    - `targetTime`: String
+    - `errorRange(오차)`: String -> 절대값
+    - `createTime`: LocalDataTime
 - **Response Example:**
 ```json
 {
