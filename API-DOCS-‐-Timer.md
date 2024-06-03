@@ -62,7 +62,7 @@
 - **Request:** None
 - **Response:**
   - `timerTotal` : Integer
-  - `timerList : Timer(timerRankId, userId, userName, stopTime, targetTime, errorRange, createTime)
+  - `timerList` : Timer(timerRankId, userId, userName, stopTime, targetTime, errorRange, createTime)
     - `timerRankId`: UUID (unique)
     - `userId`: UUID (unique)
     - `userName` : String
@@ -108,7 +108,7 @@
 - **Request:** None
 - **Response:**
   - `commentTotal` : Integer
-  - `commentList : Comment(commentId, userId, userName, content, heartCount, uploadTime, userHeart)
+  - `commentList` : Comment(commentId, userId, userName, content, heartCount, uploadTime, userHeart)
     - `commentId`: UUID (unique)
     - `userId`: UUID (unique)
     - `content`: String
@@ -117,7 +117,7 @@
     - `userHeart`: Boolean
 - **Response Example:**
 ```json
-{{
+{
     "commentTotal": 16,
     "commentList": [
         {
@@ -256,54 +256,6 @@
 ```
 - **Response:**
   - `success`: Boolean
-- **Response Example:**
-```json
-{
-    "success" : true
-}
-```
-
-### 10. Get User
-**\- 유저 조회**
-
-- **Endpoint:** `/timer/user/{userId}`
-- **Method:** `GET`
-- **Request:** None
-- **Response:**
-  - `userId`: UUID (unique)
-  - `userName`: String 
-- **Response Example:**
-```json
-{
-    "userId": "978f9b44-c1e5-4bb3-b13f-0d37af70b527",
-    "userName": "김태건"
-}
-```
-
-### 11. Save User
-**\- 유저 저장**
-
-- **Endpoint:** `/timer/user
-- **Method:** `POST`
-- **Request**
-  - `userId` : UUID (unique)
-  - `oauthId` : String
-  - `nickName` : String
-  - `userImage` : String
-  - `accessToken` : String
-- **Request Example:**
-```json
-{
-    "userId" : "c1bb6a33-9cb8-43b6-98a6-9e0ed8c41d3a",
-    "oauthId" : "sdfsdf",
-    "nickName" : "taegeon",
-    "userImage" : "sdftsr",
-    "accessToken" : "sefgds"
-}
-```
-- **Response:**
-  - `success`: Boolean
-  - `rankIn` : Boolean
 - **Response Example:**
 ```json
 {
