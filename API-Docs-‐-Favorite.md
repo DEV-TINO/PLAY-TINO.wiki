@@ -15,9 +15,10 @@
 - **Request:** None
 - **Response:**
   - `gameId`: UUID (unique)
-  - `favoriteId`: UUID (unique)
-  - `favoriteImage`: String (url)
-  - `favoriteTitle`: String
+  - `favoriteList`: Favorite (favoriteId, favoriteImage, favoriteTitle)
+    - `favoriteId`: UUID (unique)
+    - `favoriteImage`: String (url)
+    - `favoriteTitle`: String
 - **Response Example:**
 ```json
 [
@@ -107,9 +108,10 @@
 - **Request:** None
 - **Response:**
   - `commentTotal` : Integer
-  - `commentList` : Comment (commentId, userId, content, heartCount, uploadTime, userHeart)
+  - `commentList` : Comment (commentId, userId, userName, content, heartCount, uploadTime, userHeart)
     - `commentId`: UUID (unique)
     - `userId`: UUID (unique)
+    - `userName`: String
     - `content`: String
     - `heartCount`: Integer
     - `uploadTime`: LocalDateTime
@@ -194,7 +196,7 @@
 **\- 댓글 삭제**
 
 - **Endpoint:** `/favorite/comment`
-- **Method:** `PUT`
+- **Method:** `DELETE`
 - **Request:** 
   - `commentId`: UUID (unique)
   - `userId`: UUID (unique)
@@ -239,7 +241,7 @@
 ```
 
 ### 9. Delete CommentHeart
-**\- 댓글 삭제**
+**\- 댓글 좋아요 삭제**
 
 - **Endpoint:** `/favorite/comment-heart`
 - **Method:** `DELETE`
