@@ -16,7 +16,7 @@
 - **Response:**
   - `gameId`: UUID (unique)
   - `userId`: UUID (unique)
-  - quizList (quizId, question, answer, hint, category)
+  - `quizList` (quizId, question, answer, hint, category)
       - `quizId`: UUID (unique)
       - `question`: String
       - `answer`: String
@@ -84,7 +84,7 @@
 - **Request:** None
 - **Response:**
   - `quizTotal`: Integer
-  - quizRankList (quizRankId, nonsenseCorrect, commonsenseCorrect, allCorrect, userName)
+  - `quizRankList` (quizRankId, nonsenseCorrect, commonsenseCorrect, allCorrect, userName)
       - `quizRankId`: UUID (unique)
       - `nonsenseCorrect`: Integer
       - `commonsenseCorrect`: Integer
@@ -123,7 +123,7 @@
 - **Request:** None
 - **Response:**
   - `commentTotal`: Integer
-  - commentList (commentId, userId, content, userName, heartCount, uploadTime, userHeart)
+  - `commentList` (commentId, userId, content, userName, heartCount, uploadTime, userHeart)
       - `commentId`: UUID (unique)
       - `userId`: UUID (unique)
       - `content`: String
