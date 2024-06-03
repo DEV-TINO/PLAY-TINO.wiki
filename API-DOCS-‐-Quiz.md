@@ -1,7 +1,8 @@
 # API Documentation
 
 - Host
-`http://54.180.115.118:8080/`
+    - `http://54.180.115.118:8080/`
+    - `https://api.quiz.play-tino.com`
 
 ## Endpoints
 
@@ -13,6 +14,7 @@
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
+  - `quizTotal`: Integer
   - `gameId`: UUID (unique)
       - List
       - `quizId`: UUID (unique)
@@ -24,6 +26,7 @@
 ```json
 [
    {
+      "quizTotal": 18
       "gameId": "f84d08e0-96d2-4f32-9a51-04144248e202",
       "quizList":  [
           {
@@ -54,6 +57,7 @@
   - `userId`: UUID (unique)
   - `nonsense_correct`: Integer
   - `common_correct`: Integer
+  - `top100Ranking` : boolean
 - **Request Example:**
 ```json
 {
@@ -61,14 +65,17 @@
     "userId": "f84d08e0-96d2-4f32-9a51-04144248e202"
     "nonsenseCorrect": 3
     "commonsenseCorrect": 3
+    "top100Ranking": true
 }
 ```
 - **Response:**
   - `success`: boolean
+  - `rankIn`: boolean
 - **Response Example:**
 ```json
 {
     "success" : true
+    "rankIn" : true
 }
 ```
 ### 3. Get All Rank
@@ -114,6 +121,7 @@
   - `commentId`: UUID (unique)
   - `userId`: UUID (unique)
   - `content`: String
+  - `userName` : String
   - `heartCount`: Integer
   - `uploadTime`: LocalDateTime
   - `checkMyHeart`: Boolean
@@ -124,6 +132,7 @@
         "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
         "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
         "content": "ㅋㅋ",
+        "userName" : "유수현",
         "heartCount": 1,
         "uploadTime": "2024-03-31T14:14:52.157417",
         "checkMyHeart": "true"
@@ -132,6 +141,7 @@
         "commentId": "f84d08e0-96d2-4f32-9a51-04144248e202",
         "userId": "f84d08e0-96d2-4f32-9a51-04144248e202",
         "content": "ㅋㅋ",
+        "userName" : "유수현",
         "heartCount": 12,
         "uploadTime": "2024-03-31T14:14:52.157417",
         "checkMyHeart": "false"
